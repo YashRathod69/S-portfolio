@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shalmali Porje — Aspiring Product Designer</title>
+
+  <!-- Modern Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Bebas+Neue&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BACKGROUND SCROLL ANIMATION CANVAS -->
+  <div class="canvas-wrapper">
+    <canvas id="animation-canvas"></canvas>
+    <!-- Cinematic Dark Gradient & Ambient Vignette -->
+    <div class="canvas-ambient-overlay"></div>
+  </div>
+
+  <!-- MINIMAL SLEEK LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader-track">
+      <div id="loader-bar" class="loader-bar"></div>
+    </div>
+    <span id="loader-text" class="loader-text">Loading Animation 0%</span>
+  </div>
+
+  <!-- HEADER / NAVIGATION BAR -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <!-- Logo -->
+      <a href="#" class="brand-logo">SHALMALI</a>
+
+      <!-- Centered Capsule Navigation -->
+      <div class="nav-capsule">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#approach" class="nav-link">Approach</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Header Action CTA -->
+      <a href="#contact" class="btn-primary cta-header">
+        <span>Let's Connect</span>
+        <span class="icon-circle">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN PORTFOLIO CONTENT -->
+  <main class="page-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <!-- Top Subtitle -->
+      <div class="hero-tag-wrap">
+        <span class="accent-dot"></span>
+        <span class="hero-subheading">HI, I AM</span>
+      </div>
+
+      <!-- Left-Aligned Display Name -->
+      <div class="hero-title-container">
+        <h1 class="hero-title-bg">Shalmali Porje</h1>
+      </div>
+
+      <!-- Bottom Hero Row: Left tagline & Right card -->
+      <div class="hero-bottom-grid">
+        <!-- Left: Tagline & CTAs -->
+        <div class="hero-left-col">
+          <div class="trusted-badge">
+            <span class="bullet-dot">•</span>
+            <span>Aspiring Product Designer</span>
+          </div>
+          <h2 class="hero-statement">
+            Design that feels,<br>works, and <span class="highlight-orange">connects.</span>
+          </h2>
+          <p class="hero-tagline-sub">A product design student with a passion for creativity, art, and solving problems through thoughtful, human-centered design.</p>
+          <div class="hero-actions">
+            <a href="#about" class="btn-primary">
+              <span>Know More</span>
+              <span class="icon-circle">↓</span>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <span>Get in Touch</span>
+              <span class="arrow-glyph">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Floating Identity Card -->
+        <div class="hero-right-col">
+          <div class="glass-review-card">
+            <div class="card-avatars-row">
+              <div class="hero-identity-icon">🎨</div>
+            </div>
+            <p class="review-card-text">
+              <strong>Product Design · Sketching · Handmade Art</strong>
+            </p>
+            <p class="review-card-desc">Turning imagination into meaningful experiences, one sketch at a time.</p>
+            <div class="review-pills-row">
+              <span class="glass-pill">Creative Thinker</span>
+              <span class="glass-pill">Empathy-Driven</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS TICKER / MARQUEE BANNER -->
+    <section class="ticker-banner">
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>PRODUCT DESIGN</span>
+          <span class="star-separator">✦</span>
+          <span>SKETCHING &amp; ILLUSTRATION</span>
+          <span class="star-separator">✦</span>
+          <span>HANDMADE ART &amp; CRAFT</span>
+          <span class="star-separator">✦</span>
+          <span>VISUAL THINKING</span>
+          <span class="star-separator">✦</span>
+          <span>EMPATHY-DRIVEN DESIGN</span>
+          <span class="star-separator">✦</span>
+          <span>CREATIVE PROBLEM-SOLVING</span>
+          <span class="star-separator">✦</span>
+        </div>
+        <div class="ticker-content" aria-hidden="true">
+          <span>PRODUCT DESIGN</span>
+          <span class="star-separator">✦</span>
+          <span>SKETCHING &amp; ILLUSTRATION</span>
+          <span class="star-separator">✦</span>
+          <span>HANDMADE ART &amp; CRAFT</span>
+          <span class="star-separator">✦</span>
+          <span>VISUAL THINKING</span>
+          <span class="star-separator">✦</span>
+          <span>EMPATHY-DRIVEN DESIGN</span>
+          <span class="star-separator">✦</span>
+          <span>CREATIVE PROBLEM-SOLVING</span>
+          <span class="star-separator">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="about-section" id="about">
+      <div class="section-container about-grid">
+        <div class="about-tag-col">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>About Me</span>
+          </div>
+        </div>
+        <div class="about-content-col">
+          <p class="about-lead-text">
+            Hi, I'm <strong>Shalmali Porje</strong> — a product design student with a passion for creativity, art, and solving problems through thoughtful design.
+          </p>
+          <p class="about-body-text">
+            I love exploring new ideas, sketching, and creating handmade art. My curiosity inspires me to look at everyday things from different perspectives, while my kindness and helpful nature motivate me to design experiences that make people's lives a little better.
+          </p>
+          <p class="about-quote">
+            "For me, design is more than how something looks — it's about <em>how it feels, how it works, and how it connects with people.</em>"
+          </p>
+          <div class="about-actions">
+            <a href="#approach" class="btn-primary">
+              <span>My Approach</span>
+              <span class="icon-circle">↓</span>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <span>Get in Touch</span>
+              <span class="arrow-glyph">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATIVE APPROACH SECTION -->
+    <section class="approach-section" id="approach">
+      <div class="section-container">
+        <div class="section-header-centered">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>My Creative Approach</span>
+          </div>
+          <h2 class="section-title">The way I think &amp; <span class="highlight-orange">design</span></h2>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-card">
+            <div class="approach-icon">🔍</div>
+            <h3 class="approach-title">Curiosity</h3>
+            <p class="approach-desc">Always exploring new ideas and asking questions that lead to unexpected, meaningful solutions.</p>
+          </div>
+
+          <div class="approach-card">
+            <div class="approach-icon">✨</div>
+            <h3 class="approach-title">Creativity</h3>
+            <p class="approach-desc">Turning imagination into meaningful designs that spark emotion and inspire action.</p>
+          </div>
+
+          <div class="approach-card">
+            <div class="approach-icon">💛</div>
+            <h3 class="approach-title">Empathy</h3>
+            <p class="approach-desc">Understanding people's needs, feelings, and perspectives to create design that truly resonates.</p>
+          </div>
+
+          <div class="approach-card">
+            <div class="approach-icon">🖊️</div>
+            <h3 class="approach-title">Craftsmanship</h3>
+            <p class="approach-desc">Bringing ideas to life through drawing and handmade art — attention to every detail matters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills-section" id="skills">
+      <div class="section-container skills-layout">
+        <!-- Left Column -->
+        <div class="skills-left">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>My Skills</span>
+          </div>
+          <h2 class="section-title skills-heading">What I bring<br>to the <span class="highlight-orange">table</span></h2>
+          <p class="skills-subtext">A blend of visual creativity, empathetic thinking, and hands-on craft — developed through curiosity and a love for making things.</p>
+          <div class="skills-fun-fact">
+            <span class="fun-fact-icon">🎨</span>
+            <p>When I'm not designing, you'll probably find me sketching, experimenting with handmade crafts, or discovering something new that sparks my imagination.</p>
+          </div>
+        </div>
+
+        <!-- Right Column: Skill Tags -->
+        <div class="skills-right">
+          <div class="skills-tags-cloud">
+            <span class="skill-tag skill-tag-lg">Product Design</span>
+            <span class="skill-tag">Sketching &amp; Illustration</span>
+            <span class="skill-tag skill-tag-accent">Handmade Art &amp; Craft</span>
+            <span class="skill-tag skill-tag-lg">Visual Thinking</span>
+            <span class="skill-tag">Creative Problem-Solving</span>
+            <span class="skill-tag skill-tag-accent">Empathy &amp; User-Centered Design</span>
+            <span class="skill-tag">Design Research</span>
+            <span class="skill-tag">Wireframing</span>
+            <span class="skill-tag skill-tag-accent">Prototyping</span>
+            <span class="skill-tag">Color Theory</span>
+            <span class="skill-tag skill-tag-lg">Typography</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT LOGOS BAR -->
+    <section class="clients-bar">
+      <div class="section-container clients-row">
+        <div class="client-logo logo-blistex">Blistex</div>
+        <div class="client-logo logo-dixie">
+          <span class="logo-icon">◑</span> DIXIE DOWNS
+        </div>
+        <div class="client-logo logo-rogue">rogue.</div>
+        <div class="client-logo logo-perfect">
+          <span>PERFECT</span>
+          <small>INNOVATIONS</small>
+        </div>
+        <div class="client-logo logo-edpet">
+          <span class="pet-paw">🐾</span> ED.PET
+        </div>
+        <div class="client-logo logo-trava">Trava</div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK / PROJECTS SECTION -->
+    <section class="projects-section" id="projects">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="projects-header">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>Some Recent Projects</span>
+          </div>
+          <h2 class="section-title">Selected Work &amp; <span class="highlight-orange">Design Explorations</span></h2>
+        </div>
+
+        <!-- 2-Column Staggered Projects Grid -->
+        <div class="projects-grid">
+
+          <!-- Card 1: Lawyer Alexander -->
+          <div class="project-card card-left">
+            <div class="project-media-frame">
+              <div class="frame-ambient-glow"></div>
+              <img src="assets/project_alexander.jpg" alt="Lawyer Alexander's Landing Page" class="project-img">
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Lawyer Alexander's Landing Page</h3>
+              <p class="project-desc">Designed To Turn Visitors Into Consultation Bookings.</p>
+              <div class="project-tags">
+                <span class="tag-pill">UI/UX Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Trava Product Website -->
+          <div class="project-card card-right">
+            <div class="project-media-frame">
+              <div class="frame-ambient-glow"></div>
+              <img src="assets/project_trava.jpg" alt="KeyPharma Company's Trava Product Website" class="project-img">
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">KeyPharma Company's Trava Product Website</h3>
+              <p class="project-desc">Built To Guide Customers From Discovery To Purchase.</p>
+              <div class="project-tags">
+                <span class="tag-pill">Product Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Hebrew Marketing Agency -->
+          <div class="project-card card-left">
+            <div class="project-media-frame">
+              <div class="frame-ambient-glow"></div>
+              <img src="assets/project_hebrew.jpg" alt="Hebrew Marketing Agency's Website" class="project-img">
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Hebrew Marketing Agency's Website</h3>
+              <p class="project-desc">Showcases services and attracts new business clients.</p>
+              <div class="project-tags">
+                <span class="tag-pill">Visual Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Robert's Legal Landing Page -->
+          <div class="project-card card-right">
+            <div class="project-media-frame">
+              <div class="frame-ambient-glow"></div>
+              <img src="assets/project_robert.jpg" alt="Robert's Legal Landing Page" class="project-img">
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Robert's Legal Landing Page</h3>
+              <p class="project-desc">Converts first-time visitors into legal leads.</p>
+              <div class="project-tags">
+                <span class="tag-pill">UI/UX Design</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY / DETAIL STATEMENT BANNER -->
+    <section class="philosophy-section">
+      <div class="section-container">
+        <h2 class="philosophy-quote">
+          Design is about how it <span class="highlight-orange">feels,</span><br>not just how it looks
+        </h2>
+      </div>
+    </section>
+
+    <!-- APPROACH / DESIGN PROCESS SECTION (renamed from Services) -->
+    <section class="services-section" id="process">
+      <div class="section-container">
+        <div class="section-header-centered">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>Design Process</span>
+          </div>
+          <h2 class="section-title">How I bring ideas to <span class="highlight-orange">life</span></h2>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-number">01</div>
+            <h3 class="service-title">Research &amp; Empathize</h3>
+            <p class="service-desc">Starting with deep understanding — listening, observing, and uncovering the real needs behind every design challenge.</p>
+            <ul class="service-features">
+              <li>User Interviews &amp; Surveys</li>
+              <li>Competitive Analysis</li>
+              <li>Empathy Mapping</li>
+            </ul>
+          </div>
+
+          <div class="service-card active-card">
+            <div class="service-number">02</div>
+            <h3 class="service-title">Sketch &amp; Ideate</h3>
+            <p class="service-desc">Translating ideas into sketches, wireframes, and low-fidelity concepts — letting creativity flow freely before refining.</p>
+            <ul class="service-features">
+              <li>Hand Sketching &amp; Ideation</li>
+              <li>Wireframing &amp; User Flows</li>
+              <li>Concept Exploration</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">03</div>
+            <h3 class="service-title">Design &amp; Craft</h3>
+            <p class="service-desc">Bringing concepts to life with thoughtful visual design, attention to detail, and a focus on how the experience feels to use.</p>
+            <ul class="service-features">
+              <li>High-Fidelity Prototypes</li>
+              <li>Visual Design &amp; Typography</li>
+              <li>Handmade Art &amp; Illustration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="section-container">
+        <div class="section-header-centered">
+          <div class="section-pill">
+            <span class="pill-dot"></span>
+            <span>Kind Words</span>
+          </div>
+          <h2 class="section-title">What people say about <span class="highlight-orange">my work</span></h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-quote">"Shalmali has an incredible eye for design. Her ability to combine empathy with creativity produces work that genuinely connects with people on a deeper level."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">🎨</div>
+              <div>
+                <h4 class="author-name">Priya Mehta</h4>
+                <p class="author-role">Senior Design Lead, Studio M</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-quote">"Her curiosity and dedication are unmatched. Shalmali approaches every project with fresh eyes and a genuine desire to understand and solve the real problem."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">✏️</div>
+              <div>
+                <h4 class="author-name">Rohan Desai</h4>
+                <p class="author-role">Product Manager, Innovate Co.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-quote">"Working with Shalmali is a joy. She brings both artistic sensibility and empathetic thinking to everything she does — a truly rare combination."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">💡</div>
+              <div>
+                <h4 class="author-name">Ananya Sharma</h4>
+                <p class="author-role">Creative Director, DesignHub</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPREHENSIVE FOOTER SECTION -->
+    <footer class="footer-section" id="contact">
+      <div class="section-container">
+        <!-- Interactive CTA Card -->
+        <div class="footer-cta-box">
+          <div class="footer-glow"></div>
+          <div class="status-indicator-pill">
+            <span class="live-pulse-dot"></span>
+            <span>Open for Collaborations &amp; Internships</span>
+          </div>
+          <h2 class="footer-cta-heading">Have something in mind?<br>Let's create something <span class="highlight-orange">beautiful</span> together.</h2>
+          <p class="footer-cta-sub">Whether it's a design challenge, a creative project, or just a conversation about ideas — I'd love to connect and collaborate.</p>
+          <div class="footer-cta-buttons">
+            <a href="mailto:hello@shalmaliporje.com" class="btn-primary btn-large">
+              <span>hello@shalmaliporje.com</span>
+              <span class="icon-circle">↗</span>
+            </a>
+            <a href="#about" class="btn-secondary btn-large">
+              <span>Learn More About Me</span>
+              <span class="arrow-glyph">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Multi-Column Footer Content Grid -->
+        <div class="footer-main-grid">
+          <!-- Col 1: Bio & Status -->
+          <div class="footer-col footer-col-brand">
+            <a href="#" class="brand-logo footer-logo">SHALMALI PORJE</a>
+            <p class="footer-bio">
+              Product design student passionate about creativity, art, and human-centered design experiences that make people's lives a little better.
+            </p>
+            <div class="location-badge">
+              <span class="loc-pin">📍</span>
+              <span>Open to Opportunities • Remote &amp; On-site</span>
+            </div>
+          </div>
+
+          <!-- Col 2: Navigation Links -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-menu-list">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About Me</a></li>
+              <li><a href="#approach">My Approach</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">My Work</a></li>
+              <li><a href="#contact">Get in Touch</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Skills & Capabilities -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Capabilities</h4>
+            <ul class="footer-menu-list">
+              <li><a href="#skills">Product Design</a></li>
+              <li><a href="#skills">Sketching &amp; Illustration</a></li>
+              <li><a href="#skills">Handmade Art &amp; Craft</a></li>
+              <li><a href="#skills">Creative Problem-Solving</a></li>
+              <li><a href="#skills">Empathy-Centered Design</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Socials & Profiles -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">Connect</h4>
+            <ul class="footer-social-list">
+              <li>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+                  <span>LinkedIn</span>
+                  <span class="social-arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://behance.net" target="_blank" rel="noreferrer">
+                  <span>Behance</span>
+                  <span class="social-arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://dribbble.com" target="_blank" rel="noreferrer">
+                  <span>Dribbble</span>
+                  <span class="social-arrow">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://instagram.com" target="_blank" rel="noreferrer">
+                  <span>Instagram</span>
+                  <span class="social-arrow">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-bar">
+          <p class="copyright-text">© 2026 <strong>Shalmali Porje</strong>. All rights reserved.</p>
+          <div class="performance-note">
+            <span class="perf-dot">✦</span>
+            <span>Designed with ❤️ &amp; a lot of sketching</span>
+          </div>
+          <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top">
+            <span>Back to Top</span>
+            <span class="top-arrow">↑</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

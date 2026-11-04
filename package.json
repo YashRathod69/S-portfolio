@@ -1,0 +1,12 @@
+{
+  "name": "animated-scroll-website",
+  "version": "1.0.0",
+  "description": "Smooth scroll-based frame animation",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
