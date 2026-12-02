@@ -4,7 +4,7 @@
   "description": "Smooth scroll-based frame animation",
   "main": "index.html",
   "scripts": {
-    "start": "node server.js"
+    "start": "node scripts/local-server.js"
   },
   "keywords": [],
   "author": "",

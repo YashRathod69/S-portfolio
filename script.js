@@ -119,48 +119,43 @@
     requestAnimationFrame(animate);
   };
 
+  // Update loader progress bar and hide once all frames settle
+  const updateLoaderProgress = () => {
+    loadedCount++;
+    const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
+    if (loaderBar) loaderBar.style.width = `${pct}%`;
+    if (loaderText) loaderText.textContent = `Loading Animation ${pct}%`;
+
+    if (loadedCount >= FRAME_COUNT) {
+      setTimeout(() => {
+        if (loader) loader.classList.add('loaded');
+      }, 300);
+    }
+  };
+
   // Preload all 190 frames asynchronously
   const preloadFrames = () => {
     resizeCanvas();
 
     // Priority load frame 1 for instant first paint
     const firstImg = new Image();
-    firstImg.src = getFramePath(0);
     images[0] = firstImg;
 
     firstImg.onload = () => {
-      loadedCount++;
       renderFrame(0);
       lastRenderedFrame = 0;
+      updateLoaderProgress();
     };
+    firstImg.onerror = updateLoaderProgress;
+    firstImg.src = getFramePath(0);
 
     // Preload remaining frames
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      if (i === 0) continue;
-
+    for (let i = 1; i < FRAME_COUNT; i++) {
       const img = new Image();
-      img.src = getFramePath(i);
       images[i] = img;
-
-      img.onload = () => {
-        loadedCount++;
-        const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
-        if (loaderBar) loaderBar.style.width = `${pct}%`;
-        if (loaderText) loaderText.textContent = `Loading Animation ${pct}%`;
-
-        if (loadedCount === FRAME_COUNT) {
-          setTimeout(() => {
-            if (loader) loader.classList.add('loaded');
-          }, 300);
-        }
-      };
-
-      img.onerror = () => {
-        loadedCount++;
-        if (loadedCount === FRAME_COUNT && loader) {
-          loader.classList.add('loaded');
-        }
-      };
+      img.onload = updateLoaderProgress;
+      img.onerror = updateLoaderProgress;
+      img.src = getFramePath(i);
     }
   };
 
@@ -179,7 +174,7 @@
   const setupNavInteractions = () => {
     const navbarWrapper = document.querySelector('.navbar-wrapper');
     const navLinks = document.querySelectorAll('.nav-capsule .nav-link');
-    const sections = ['hero', 'about', 'projects', 'services', 'testimonials', 'contact']
+    const sections = ['hero', 'about', 'approach', 'skills', 'projects', 'process', 'testimonials', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
