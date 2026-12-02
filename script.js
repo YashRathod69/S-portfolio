@@ -19,6 +19,9 @@
   let currentFrame = 0;
   let lastRenderedFrame = -1;
   let needsRedraw = true;
+  let lastDisplayWidth = 0;
+  let lastDisplayHeight = 0;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Generate frame path by 1-based index (frames/frame_0001.jpg to frames/frame_0190.jpg)
   const getFramePath = (index) => {
@@ -26,15 +29,30 @@
     return `frames/frame_${padded}.jpg`;
   };
 
-  // Adjust canvas resolution to display size & handle High-DPI screens
+  // Adjust canvas resolution to display size & optimize DPI for mobile/tablet GPUs
   const resizeCanvas = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const displayWidth = window.innerWidth;
     const displayHeight = window.innerHeight;
 
-    if (canvas.width !== Math.round(displayWidth * dpr) || canvas.height !== Math.round(displayHeight * dpr)) {
-      canvas.width = Math.round(displayWidth * dpr);
-      canvas.height = Math.round(displayHeight * dpr);
+    // Ignore minor height jitter caused by mobile browser address bars showing/hiding
+    if (
+      lastDisplayWidth === displayWidth &&
+      Math.abs(displayHeight - lastDisplayHeight) < 90
+    ) {
+      return;
+    }
+
+    lastDisplayWidth = displayWidth;
+    lastDisplayHeight = displayHeight;
+
+    const maxDpr = displayWidth <= 1024 ? 1.25 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const nextWidth = Math.round(displayWidth * dpr);
+    const nextHeight = Math.round(displayHeight * dpr);
+
+    if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+      canvas.width = nextWidth;
+      canvas.height = nextHeight;
       needsRedraw = true;
     }
   };
@@ -98,11 +116,15 @@
 
   // Smooth physics / lerp animation loop
   const animate = () => {
-    const delta = targetFrame - currentFrame;
-    if (Math.abs(delta) > 0.001) {
-      currentFrame += delta * 0.09;
-    } else {
+    if (prefersReducedMotion) {
       currentFrame = targetFrame;
+    } else {
+      const delta = targetFrame - currentFrame;
+      if (Math.abs(delta) > 0.001) {
+        currentFrame += delta * 0.09;
+      } else {
+        currentFrame = targetFrame;
+      }
     }
 
     const frameToRender = Math.min(
@@ -133,7 +155,7 @@
     }
   };
 
-  // Preload all 190 frames asynchronously
+  // Preload all 190 frames progressively (keyframes first, bounded concurrency for mobile)
   const preloadFrames = () => {
     resizeCanvas();
 
@@ -149,13 +171,36 @@
     firstImg.onerror = updateLoaderProgress;
     firstImg.src = getFramePath(0);
 
-    // Preload remaining frames
+    // Queue keyframes every 10 frames first so scrubbing works quickly on mobile
+    const queue = [];
+    for (let i = 10; i < FRAME_COUNT; i += 10) {
+      queue.push(i);
+    }
     for (let i = 1; i < FRAME_COUNT; i++) {
+      if (i % 10 !== 0) queue.push(i);
+    }
+
+    const concurrency = window.innerWidth <= 1024 ? 6 : 12;
+    let cursor = 0;
+
+    const loadNext = () => {
+      if (cursor >= queue.length) return;
+      const frameIndex = queue[cursor++];
       const img = new Image();
-      images[i] = img;
-      img.onload = updateLoaderProgress;
-      img.onerror = updateLoaderProgress;
-      img.src = getFramePath(i);
+      images[frameIndex] = img;
+
+      const onSettle = () => {
+        updateLoaderProgress();
+        loadNext();
+      };
+
+      img.onload = onSettle;
+      img.onerror = onSettle;
+      img.src = getFramePath(frameIndex);
+    };
+
+    for (let w = 0; w < concurrency; w++) {
+      loadNext();
     }
   };
 
@@ -170,13 +215,46 @@
     });
   }
 
-  // Active Navbar Link Tracking & Sticky Blur Header
+  // Active Navbar Link Tracking, Mobile Menu Drawer & Sticky Blur Header
   const setupNavInteractions = () => {
     const navbarWrapper = document.querySelector('.navbar-wrapper');
-    const navLinks = document.querySelectorAll('.nav-capsule .nav-link');
+    const navLinks = document.querySelectorAll('.nav-capsule .nav-link, .mobile-nav-drawer .mobile-nav-link');
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
     const sections = ['hero', 'about', 'approach', 'skills', 'projects', 'process', 'testimonials', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
+
+    const setMenuOpen = (isOpen) => {
+      if (!mobileMenuToggle || !mobileNavDrawer) return;
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileNavDrawer.hidden = !isOpen;
+    };
+
+    if (mobileMenuToggle && mobileNavDrawer) {
+      mobileMenuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      });
+
+      mobileNavDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navbarWrapper && !navbarWrapper.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) setMenuOpen(false);
+      }, { passive: true });
+    }
 
     window.addEventListener('scroll', () => {
       const top = window.scrollY;

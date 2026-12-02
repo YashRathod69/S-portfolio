@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0908">
   <title>Shalmali Porje — Aspiring Product Designer</title>
 
   <!-- Modern Typography Fonts -->
@@ -48,12 +49,35 @@
         <a href="#contact" class="nav-link">Contact</a>
       </div>
 
-      <!-- Header Action CTA -->
-      <a href="#contact" class="btn-primary cta-header">
-        <span>Let's Connect</span>
-        <span class="icon-circle">↗</span>
-      </a>
+      <!-- Header Action & Mobile Menu Toggle -->
+      <div class="nav-right-actions">
+        <a href="#contact" class="btn-primary cta-header">
+          <span>Let's Connect</span>
+          <span class="icon-circle">↗</span>
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
     </nav>
+
+    <!-- Mobile / Small Tablet Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#approach" class="mobile-nav-link">Approach</a>
+      <a href="#skills" class="mobile-nav-link">Skills</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
   </header>
 
   <!-- MAIN PORTFOLIO CONTENT -->
